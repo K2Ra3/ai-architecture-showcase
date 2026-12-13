@@ -1,0 +1,18 @@
+name: Public replay demo
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 --version
+      - run: python3 replay_demo.py
+      - run: python3 -m unittest -v test_replay_demo
